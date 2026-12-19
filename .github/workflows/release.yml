@@ -1,0 +1,41 @@
+name: Релиз
+run-name: Релиз ${{ github.ref_name }}
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Проверка и публикация
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить исходный код
+        uses: actions/checkout@v5
+
+      - name: Проверить версию тега
+        shell: bash
+        run: |
+          version="$(node -p "require('./module.json').version")"
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Тег ${GITHUB_REF_NAME} не совпадает с версией module.json (${version})"
+            exit 1
+          fi
+
+      - name: Упаковать модуль
+        shell: bash
+        run: |
+          id="$(node -p "require('./module.json').id")"
+          mkdir -p package
+          cp module.json client.js README.md package/
+          (cd package && zip -r "../${id}.zip" .)
+          echo "ARCHIVE=${id}.zip" >> "$GITHUB_ENV"
+
+      - name: Создать GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "$ARCHIVE" --title "$GITHUB_REF_NAME" --generate-notes

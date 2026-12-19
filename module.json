@@ -1,0 +1,18 @@
+{
+  "id": "condition-pins",
+  "name": "Значки состояний",
+  "version": "0.1.0",
+  "description": "Теперь состояния актера отображаются как значки вокруг токена, не перекрывая его изображение",
+  "icon": "tabler:circle-dotted",
+  "language": "ru",
+  "apiVersion": 2,
+  "compatibleSystems": [
+    "dnd5e-2024"
+  ],
+  "permissions": [
+    "canvas"
+  ],
+  "client": {
+    "entry": "client.js"
+  }
+}
