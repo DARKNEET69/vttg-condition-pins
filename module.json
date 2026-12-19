@@ -5,8 +5,8 @@
   "description": "Модуль для отображения состояний актера в виде значков вокруг токена",
   "icon": "tabler:circle-dotted",
   "author": "DARKNEET",
-  "manifest": "https://raw.githubusercontent.com/DARKNEET69/condition-pins/main/module.json",
-"download": "https://github.com/DARKNEET69/condition-pins/releases/latest/download/condition-pins.zip",
+  "manifest": "https://raw.githubusercontent.com/DARKNEET69/vttg-condition-pins/main/module.json",
+  "download": "https://github.com/DARKNEET69/vttg-condition-pins/releases/latest/download/condition-pins.zip",
   "language": "ru",
   "apiVersion": 2,
   "compatibleSystems": [
