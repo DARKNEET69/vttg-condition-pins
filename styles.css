@@ -1,0 +1,27 @@
+.status-grid > .status-badge {
+  border-radius: 50% !important;
+}
+
+@supports (transform: translateX(calc(sibling-index() * 1px)))
+and (transform: translateX(calc(mod(1, 2) * 1px)))
+and (transform: translateX(calc(round(down, 1.5, 1) * 1px)))
+and (transform: translate(calc(cos(asin(0.5)) * 1px), calc(sin(asin(0.5)) * 1px))) {
+  .status-grid {
+    container-type: inline-size !important;
+    overflow: visible !important;
+  }
+
+  .status-grid > .status-badge {
+    grid-area: 3 / 3 !important;
+    --pin-index: calc(sibling-index() - 1);
+    --pin-orbit: round(down, calc(var(--pin-index) / 10), 1);
+    --pin-slot: mod(var(--pin-index), 10);
+    --pin-side: round(down, calc(var(--pin-slot) / 5), 1);
+    --pin-position: mod(var(--pin-slot), 5);
+    --pin-radius: calc(55cqw + 50% + var(--pin-orbit) * (100% + 1px));
+    --pin-half-angle: asin(clamp(0, calc((50cqw - 50% - 0.1px) / var(--pin-radius)), 1));
+    --pin-progress: calc(var(--pin-position) / 4);
+    --pin-angle: calc((1 - var(--pin-side)) * 180deg + var(--pin-half-angle) - var(--pin-progress) * 2 * var(--pin-half-angle));
+    transform: translate(calc(cos(var(--pin-angle)) * var(--pin-radius)), calc(sin(var(--pin-angle)) * var(--pin-radius))) !important;
+  }
+}
