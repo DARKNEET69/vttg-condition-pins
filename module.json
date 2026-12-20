@@ -1,7 +1,7 @@
 {
   "id": "condition-pins",
   "name": "Значки состояний",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Модуль для отображения состояний актера в виде значков вокруг токена",
   "icon": "tabler:circle-dotted",
   "author": "DARKNEET",
@@ -9,13 +9,6 @@
   "download": "https://github.com/DARKNEET69/vttg-condition-pins/releases/latest/download/condition-pins.zip",
   "language": "ru",
   "apiVersion": 2,
-  "compatibleSystems": [
-    "dnd5e-2024"
-  ],
-  "permissions": [
-    "canvas"
-  ],
-  "client": {
-    "entry": "client.js"
-  }
+  "permissions": ["canvas"],
+  "client": {"entry": "client.js"}
 }
