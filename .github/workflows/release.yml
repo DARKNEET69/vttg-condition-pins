@@ -30,10 +30,39 @@ jobs:
         shell: bash
         run: |
           id="$(node -p "require('./module.json').id")"
-          mkdir -p package
-          cp module.json client.js README.md package/
-          (cd package && zip -r "../${id}.zip" .)
-          echo "ARCHIVE=${id}.zip" >> "$GITHUB_ENV"
+          archive="${id}.zip"
+
+          # Собираем все файлы репозитория, отслеживаемые Git
+          git archive --format=zip --output="$archive" HEAD
+
+          # Проверяем наличие файлов, объявленных в module.json
+          node <<'NODE'
+          const fs = require('node:fs');
+          const { execFileSync } = require('node:child_process');
+
+          const manifest = JSON.parse(fs.readFileSync('module.json', 'utf8'));
+          const required = [
+            'module.json',
+            manifest.client?.entry,
+            ...(manifest.client?.styles ?? [])
+          ].filter(Boolean);
+
+          const archive = `${manifest.id}.zip`;
+          const contents = new Set(
+            execFileSync('unzip', ['-Z1', archive], { encoding: 'utf8' })
+              .trim()
+              .split('\n')
+          );
+
+          for (const file of required) {
+            if (!contents.has(file)) {
+              console.error(`::error::Файл из module.json отсутствует в архиве: ${file}`);
+              process.exit(1);
+            }
+          }
+          NODE
+
+          echo "ARCHIVE=${archive}" >> "$GITHUB_ENV"
 
       - name: Создать GitHub Release
         env:
